@@ -213,11 +213,8 @@ async def apost(url, json_data):
 
 
 async def process_page(args, worker_id: int, pdf_orig_path: str, pdf_local_path: str, page_num: int) -> PageResult:
-    if args.server:
-        COMPLETION_URL = f"{args.server.rstrip('/')}/v1/chat/completions"
-    else:
-        COMPLETION_URL = f"http://localhost:{BASE_SERVER_PORT}/v1/chat/completions"
-    MAX_RETRIES = args.max_page_retries
+    COMPLETION_URL = f"http://localhost:{BASE_SERVER_PORT}/v1/chat/completions"
+    MAX_RETRIES = getattr(args, "max_page_retries", 3)
     MODEL_MAX_CONTEXT = 16384
     TEMPERATURE_BY_ATTEMPT = [0.1, 0.1, 0.2, 0.3, 0.5, 0.8, 0.9, 1.0]
     exponential_backoffs = 0
