@@ -19,11 +19,17 @@ class TestRenderedEquationComparison(unittest.TestCase):
 
     def test_align_block_contains_needle(self):
         eq_plain = render_equation("a+b", use_cache=False)
-        eq_align = render_equation("\\begin{align*}a+b\\end{align*}", use_cache=False)
+        eq_align = render_equation(
+            r"\begin{align*}a+b\end{align*}",
+            use_cache=False,
+        )
         self.assertTrue(compare_rendered_equations(eq_plain, eq_align))
 
     def test_align_block_needle_not_in(self):
-        eq_align = render_equation("\\begin{align*}a+b\\end{align*}", use_cache=False)
+        eq_align = render_equation(
+            r"\begin{align*}a+b\end{align*}",
+            use_cache=False,
+        )
         eq_diff = render_equation("c-d", use_cache=False)
         self.assertFalse(compare_rendered_equations(eq_diff, eq_align))
 
